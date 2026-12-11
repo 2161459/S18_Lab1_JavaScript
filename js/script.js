@@ -13,6 +13,7 @@ function genererContenu() {
 
         let h2 = document.createElement("h2"); //Cette ligne crée un titre, mais ne l'affiche pas encore sur la page.
         h2.textContent = titre + " " + i; //Cette ligne donne un contenu au titre.
+        h2.setAttribute("monId", "Id" + i); //Cela permet d'identifier chaque titre généré.
 
         let p = document.createElement("p"); //Cette ligne donne un contenu au paragraphes.
         p.textContent = texte + " " + i;
