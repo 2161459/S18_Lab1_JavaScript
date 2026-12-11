@@ -14,12 +14,45 @@ function genererContenu() {
         let h2 = document.createElement("h2"); //Cette ligne crée un titre, mais ne l'affiche pas encore sur la page.
         h2.textContent = titre + " " + i; //Cette ligne donne un contenu au titre.
         h2.setAttribute("monId", "Id" + i); //Cela permet d'identifier chaque titre généré.
+        let aside = document.createElement("aside");
+
+        aside.textContent = "Plus de détails à propos de: " + i;
+
+        h2.addEventListener("mousedown", function(event) {
+
+            console.log(event);
+
+            console.log(event.target);
+
+            console.log(event.target.getAttribute("monId"));
+
+            if (event.target.style.backgroundColor === "gray") {
+
+                event.target.style.backgroundColor = "white";
+
+            } else {
+
+                event.target.style.backgroundColor = "gray";
+            }
+});
+        h2.addEventListener("mouseenter", function() {
+
+              aside.classList.add("show");
+          });
+
+          h2.addEventListener("mouseleave", function() {
+
+              aside.classList.remove("show");
+          });
 
         let p = document.createElement("p"); //Cette ligne donne un contenu au paragraphes.
         p.textContent = texte + " " + i;
 
         demo.appendChild(h2); //Cette ligne place le titre dans le div demo.
+        demo.appendChild(aside);
         demo.appendChild(p);
+
+        
     }
 }
   
